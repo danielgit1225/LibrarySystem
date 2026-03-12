@@ -6,6 +6,12 @@ public class BorrowRecord {
     private String borrowDate;
     private String returnDate;
 
+    public BorrowRecord(int bookId, int readerId,  String returnDate) {
+        this.bookId = bookId;
+        this.readerId = readerId;
+        this.returnDate = returnDate;
+    }
+
     public int getBookId() {
         return bookId;
     }
@@ -37,5 +43,13 @@ public class BorrowRecord {
     public void setReturnDate(String returnDate) {
         this.returnDate = returnDate;
     }
-    //   , ,  (дата выдачи в формате строки, например '2024-03-01'), (дата возврата, null если не вернули).
+
+    @Override
+    public String toString() {
+        return "BorrowRecord{" +
+                "bookId=" + bookId +
+                ", readerId=" + readerId +
+                ", returnDate='" + returnDate + '\'' +
+                '}';
+    }
 }

@@ -1,5 +1,6 @@
 package org.example;
 
+import org.example.model.Book;
 import org.example.service.LibraryService;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -9,5 +10,8 @@ public class Main {
 
         LibraryService libraryService = new LibraryService();
         System.out.println(libraryService.addBook("sdf", "esrd", "sfd", 1222));
+//        libraryService.removeBook(1);
+
+        System.out.println(libraryService.findBookById(1));
     }
 }

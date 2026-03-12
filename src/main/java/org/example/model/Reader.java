@@ -1,9 +1,10 @@
 package org.example.model;
 
 import java.util.List;
+import java.util.Objects;
 
 public class Reader {
-    private int id;
+    private Integer id;
     private String name;
     private String phone;
     private List<Integer> borrowedBookIds;
@@ -46,5 +47,16 @@ public class Reader {
     public void setBorrowedBookIds(List<Integer> borrowedBookIds) {
         this.borrowedBookIds = borrowedBookIds;
     }
-    //    ,  (имя),  (номер телефона), (список id выданных книг). Реализуйте конструктор, геттеры, сеттеры.
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Reader reader = (Reader) o;
+        return id == reader.id && Objects.equals(name, reader.name) && Objects.equals(phone, reader.phone) && Objects.equals(borrowedBookIds, reader.borrowedBookIds);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name, phone, borrowedBookIds);
+    }
 }
